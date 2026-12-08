@@ -103,28 +103,6 @@ illumia-fraud-detector/
 └── docker-compose.yml   # (planned) Runs Redis, PostgreSQL, and the services locally
 ```
 
-## Getting started (planned)
-
-There is no runnable code yet. Once the first services are in place, setup will look like this:
-
-1. Install [Docker](https://www.docker.com/) and Python 3.11+.
-2. Clone the repo:
-   ```bash
-   git clone https://github.com/Max-Aber/illumia-fraud-detector.git
-   cd illumia-fraud-detector
-   ```
-3. Start Redis and PostgreSQL:
-   ```bash
-   docker compose up -d
-   ```
-4. Install Python dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-5. Run the API and open the dashboard (exact commands will be added here).
-
-Illumia's data is anonymized and is **not** committed to this repo.
-
 ## Data model
 
 The database is split into two halves.
