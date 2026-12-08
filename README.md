@@ -71,6 +71,60 @@ Real fraud is rare, so there are very few labeled examples of it to learn from. 
 
 Staff reviews (real fraud vs. false positive) are saved, so over time we can measure accuracy and tune the system.
 
+## Tech stack
+
+| Layer | Tool |
+|---|---|
+| Language | Python |
+| Backend API | FastAPI |
+| Event broker | Redis Streams |
+| Database | PostgreSQL |
+| Machine learning | pandas, scikit-learn |
+| Dev tools | VS Code, Jupyter Notebooks, GitHub, Docker |
+| Reporting (optional) | Power BI, which Illumia already uses |
+| Data | Anonymized Illumia transaction data |
+
+## Repository structure
+
+The project is in the design phase, so most folders below are planned and will be added as we build.
+
+```
+illumia-fraud-detector/
+├── README.md            # This guide
+├── docs/
+│   └── progress-report.pdf   # Requirements, user stories, design plan, all diagrams, ERD, dashboard prototype
+├── ingestion/           # (planned) Cleans and anonymizes card transactions
+├── detectors/           # (planned) One module per fraud check: duplicate charge, rapid succession, unusual spending
+├── scoring/             # (planned) Combines detector results into a 0–100 score and plain-language reason
+├── api/                 # (planned) FastAPI backend that serves flags to the dashboard
+├── dashboard/           # (planned) Staff web dashboard
+├── db/                  # (planned) PostgreSQL schema and migrations
+├── notebooks/           # (planned) Data exploration and model experiments
+└── docker-compose.yml   # (planned) Runs Redis, PostgreSQL, and the services locally
+```
+
+## Getting started (planned)
+
+There is no runnable code yet. Once the first services are in place, setup will look like this:
+
+1. Install [Docker](https://www.docker.com/) and Python 3.11+.
+2. Clone the repo:
+   ```bash
+   git clone https://github.com/Max-Aber/illumia-fraud-detector.git
+   cd illumia-fraud-detector
+   ```
+3. Start Redis and PostgreSQL:
+   ```bash
+   docker compose up -d
+   ```
+4. Install Python dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+5. Run the API and open the dashboard (exact commands will be added here).
+
+Illumia's data is anonymized and is **not** committed to this repo.
+
 ## Data model
 
 The database is split into two halves.
@@ -148,6 +202,30 @@ We plan to measure performance offline on held-out data using standard metrics:
 - **ROC-AUC**: how well the risk score separates suspicious from normal activity across all thresholds.
 - **False positive rate over time**, from staff reviews.
 
+
+## Documentation
+
+The full design documentation is in the progress report: [`docs/progress-report.pdf`](docs/progress-report.pdf).
+
+| Section | Page |
+|---|---|
+| Project summary, problem statement, stakeholders | 2 |
+| User stories and non-functional requirements | 3–4 |
+| Ethical and accessibility considerations | 4–5 |
+| Class and package diagrams | 5 |
+| Sequence and activity diagrams | 6 |
+| Software architecture | 7 |
+| Data architecture (ERD) | 7–8 |
+| Dashboard prototype | 8–9 |
+| Proposed development environment | 9 |
+
+## Project management
+
+We plan and track work in Jira using Scrum sprints:
+[COMP 491 – Illumia USD board](https://illumia-usd.atlassian.net/jira/software/projects/SCRUM/boards/1)
+
+- **Sprint 1 (complete):** requirements, user stories, ethics and accessibility, system diagrams, database design, dashboard prototype, tech stack.
+- **Next:** data ingestion and anonymization, first rule-based detectors, database setup.
 
 ## Team
 
